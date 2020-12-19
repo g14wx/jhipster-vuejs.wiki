@@ -203,5 +203,31 @@ debemos de comentar la linea :
 utils.styleLoaders({ sourceMap: config.dev.cssSourceMap, usePostCSS: true }),
 ```
 
-debido a que esta es la que no permite a sass-loader tener accesso
+debido a que esta es la que no permite a sass-loader tener acceso, para hacer una "compilación"
 
+Ahora tenemos que crear un archivo "plugin" para poder agregar vuetify al proyecto yo cree un nuevo directorio bajo src/main/webapp/app/plugins
+
+```js
+import Vue from 'vue';
+import Vuetify from 'vuetify/lib';
+
+Vue.use(Vuetify);
+
+const opts = {};
+
+export default new Vuetify(opts);
+
+```
+ahora solo importamos vuetify a el archivo main.ts
+```js
+import vuetify from '@/plugins/vuetify'; // path to vuetify export
+......
+new Vue({
+  el: '#app',
+  ......
+  vuetify,
+});
+
+```
+
+ya con esto sera posible agregar vuetify a tu proyecto

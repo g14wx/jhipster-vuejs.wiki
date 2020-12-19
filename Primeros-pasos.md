@@ -78,23 +78,26 @@ module.exports = {
           'vue-style-loader',
           'css-loader',
           {
-            loader: 'sass-loader',
+            loader:  'sass-loader',
             // Requires sass-loader@^7.0.0
-            options: {
-              implementation: require('sass'),
-              indentedSyntax: true // optional
-            },
+            // options: {
+            // implementation: require('sass'),
+            // fiber: require('fibers'),
+            // indentedSyntax: true // optional
+            // },
             // Requires sass-loader@^8.0.0
-            options: {
-              implementation: require('sass'),
-              sassOptions: {
-                indentedSyntax: true // optional
+            options:  {
+              implementation:  require('sass'),
+              sassOptions:  {
+                fiber:  require('fibers'),
+                //comment the next line
+                // indentedSyntax: false // optional
               },
             },
           },
         ],
       },
-    ],
+    ]
   }
 }
 ```
@@ -108,90 +111,41 @@ en ese caso agregamos una regla mas:
 
 test: /\.css$/,
 
-	use: [
+	use:[
+      {
+        test: /\.s(c|a)ss$/,
+        use: [
+          'vue-style-loader',
+          'css-loader',
+          {
+            loader:  'sass-loader',
+            // Requires sass-loader@^7.0.0
+            // options: {
+            // implementation: require('sass'),
+            // fiber: require('fibers'),
+            // indentedSyntax: true // optional
+            // },
+            // Requires sass-loader@^8.0.0
+            options:  {
+              implementation:  require('sass'),
+              sassOptions:  {
+                fiber:  require('fibers'),
+                //comment the next line
+                // indentedSyntax: false // optional
+              },
+            },
+          },
+        ],
+      },
+      {
+        test: /\.css$/,
+        use: [
+          'vue-style-loader',
+          'css-loader',
+        ]
+      },
 
-		'vue-style-loader',
-
-		'css-loader',
-
-	]
-
-}
-```
-
-quedando un resultado como el siguiente:
-
-```js
-
-module:  {
-
-rules: [
-
-	{
-
-	test: /\.s(c|a)ss$/,
-
-	use: [
-
-		'vue-style-loader',
-
-		'css-loader',
-
-	{
-
-	loader:  'sass-loader',
-
-	// Requires sass-loader@^7.0.0
-
-	// options: {
-
-	// implementation: require('sass'),
-
-	// fiber: require('fibers'),
-
-	// indentedSyntax: true // optional
-
-	// },
-
-	// Requires sass-loader@^8.0.0
-
-	options:  {
-
-	implementation:  require('sass'),
-
-	sassOptions:  {
-
-	fiber:  require('fibers'),
-
-	//comment the next line
-
-	// indentedSyntax: false // optional
-
-	},
-
-	},
-
-	},
-
-	],
-
-	},
-
-	{
-
-	test: /\.css$/,
-
-	use: [
-
-		'vue-style-loader',
-
-		'css-loader',
-
-	]
-
-	}
-
-]//utils.styleLoaders({ sourceMap: config.dev.cssSourceMap, usePostCSS: true }),
+    ]//utils.styleLoaders({ sourceMap: config.dev.cssSourceMap, usePostCSS: true }),
 
 },
 

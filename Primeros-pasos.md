@@ -230,4 +230,39 @@ new Vue({
 
 ```
 
+Para agregar los iconos MDI [agregar iconos MDI](https://stackoverflow.com/questions/57053728/vuetify-icon-not-showing)
+
+instala el paquete 
+
+```
+npm install @mdi/font --save
+```
+
+luego importas la siguiente linea al archivo src/main/webapp/app/plugins/vuetify.js
+
+*vuetify.js*
+
+```js
+import '@mdi/font/css/materialdesignicons.css'
+```
+
+quedando asi:
+
+```js
+import Vue from  'vue';
+
+import Vuetify from  'vuetify/lib';
+
+  
+
+Vue.use(Vuetify);
+
+import  '@mdi/font/css/materialdesignicons.css';
+
+const  opts  =  {};
+
+  
+
+export  default  new  Vuetify(opts);
+
 ya con esto sera posible agregar vuetify a tu proyecto
